@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<!--
+MA2010 Robot Gazebo Launch File - Simplified Version
+使用基本几何体，使用Gazebo内置控制
+-->
+
+<launch>
+  <!-- ==================== 参数 ==================== -->
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="headless" default="false"/>
+  <arg name="debug" default="false"/>
+
+  <!-- ==================== Gazebo ==================== -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="worlds/empty.world"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="$(arg headless)"/>
+    <arg name="debug" value="$(arg debug)"/>
+    <arg name="verbose" value="true"/>
+  </include>
+
+  <!-- ==================== URDF ==================== -->
+  <param name="robot_description" textfile="$(find multi_axis_printing)/urdf/ma2010_simple.urdf"/>
+
+  <!-- ==================== Robot State Publisher ==================== -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+    <param name="publish_frequency" value="50.0"/>
+  </node>
+
+  <!-- ==================== Joint State Publisher ==================== -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+    <param name="use_gui" value="false"/>
+    <param name="rate" value="50.0"/>
+  </node>
+
+  <!-- ==================== Spawn Robot ==================== -->
+  <node name="spawn_ma2010" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model ma2010 -param robot_description -x 0 -y 0 -z 0"
+        output="screen"/>
+
+  <!-- ==================== Controllers ==================== -->
+  <!-- 使用位置控制而不是ros_control -->
+  <rosparam>
+    # 使用位置控制器的关节配置
+    joint_trajectory_controller:
+      type: position_controllers/JointTrajectoryController
+      joints:
+        - joint_1_s
+        - joint_2_l
+        - joint_3_u
+        - joint_4_r
+        - joint_5_b
+        - joint_6_t
+      gains:
+        joint_1_s: {p: 1000, d: 10, i: 0, i_clamp: 0}
+        joint_2_l: {p: 1000, d: 10, i: 0, i_clamp: 0}
+        joint_3_u: {p: 800, d: 8, i: 0, i_clamp: 0}
+        joint_4_r: {p: 500, d: 5, i: 0, i_clamp: 0}
+        joint_5_b: {p: 400, d: 4, i: 0, i_clamp: 0}
+        joint_6_t: {p: 200, d: 2, i: 0, i_clamp: 0}
+      constraints:
+        goal_time: 1.0
+        stopped_velocity_tolerance: 0.05
+        joint_1_s:
+          trajectory: 0.2
+          goal: 0.1
+        joint_2_l:
+          trajectory: 0.2
+          goal: 0.1
+        joint_3_u:
+          trajectory: 0.2
+          goal: 0.1
+        joint_4_r:
+          trajectory: 0.3
+          goal: 0.15
+        joint_5_b:
+          trajectory: 0.3
+          goal: 0.15
+        joint_6_t:
+          trajectory: 0.5
+          goal: 0.2
+  </rosparam>
+
+  <node name="joint_state_controller_spawner"
+        pkg="controller_manager"
+        type="spawner"
+        args="joint_state_controller"
+        output="screen"/>
+
+  <node name="joint_trajectory_controller_spawner"
+        pkg="controller_manager"
+        type="spawner"
+        args="joint_trajectory_controller"
+        output="screen"/>
+
+  <!-- ==================== TF Tree ==================== -->
+  <node pkg="tf" type="static_transform_publisher" name="base_link_broadcaster"
+        args="0 0 0 0 0 0 world base_link 100"/>
+
+</launch>

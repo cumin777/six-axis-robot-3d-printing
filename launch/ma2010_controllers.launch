@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+MA2010控制器配置
+使用joint_state_controller和position_controllers
+-->
+
+<launch>
+
+  <!-- 加载控制器配置 -->
+  <rosparam file="$(find multi_axis_printing)/config/ma2010_controllers.yaml"
+           command="load"/>
+
+  <!-- 启动控制器管理器 -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner"
+        args="joint_state_controller
+              joint_1_s_position_controller
+              joint_2_l_position_controller
+              joint_3_u_position_controller
+              joint_4_r_position_controller
+              joint_5_b_position_controller
+              joint_6_t_position_controller"
+        output="screen"/>
+
+</launch>

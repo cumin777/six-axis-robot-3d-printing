@@ -1,0 +1,13 @@
+# MA2010关节位置控制器配置
+controller_list:
+  - name: ma2010_joint_controller
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: True
+    joints:
+      - joint_1_s
+      - joint_2_l
+      - joint_3_u
+      - joint_4_r
+      - joint_5_b
+      - joint_6_t
