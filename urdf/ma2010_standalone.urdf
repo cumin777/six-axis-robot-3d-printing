@@ -1,0 +1,267 @@
+<?xml version="1.0"?>
+<!--
+MA2010 Robot - Standalone URDF
+Based on waan project configuration
+Robot: YASKAWA MA2010 (6-DOF industrial robot)
+-->
+<robot name="ma2010">
+  <!-- 材质定义 -->
+  <material name="yaskawa_blue">
+    <color rgba="0.129 0.149 0.749 1"/>
+  </material>
+
+  <!-- ==================== LINKS ==================== -->
+
+  <!-- base_link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/base_link.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/base_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="80.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="2.0" ixy="0.0" ixz="0.0" iyy="2.0" iyz="0.0" izz="2.0"/>
+    </inertial>
+  </link>
+
+  <!-- link_1_s (Shoulder) -->
+  <link name="link_1_s">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/link_1_s.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/link_1_s.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="45.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.8" ixy="0.0" ixz="0.0" iyy="0.8" iyz="0.0" izz="0.8"/>
+    </inertial>
+  </link>
+
+  <!-- link_2_l (Upper Arm) -->
+  <link name="link_2_l">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/link_2_l.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/link_2_l.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="55.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1.2" ixy="0.0" ixz="0.0" iyy="1.2" iyz="0.0" izz="1.2"/>
+    </inertial>
+  </link>
+
+  <!-- link_3_u (Forearm) -->
+  <link name="link_3_u">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/link_3_u.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/link_3_u.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="35.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.6" ixy="0.0" ixz="0.0" iyy="0.6" iyz="0.0" izz="0.6"/>
+    </inertial>
+  </link>
+
+  <!-- link_4_r (Wrist 1) -->
+  <link name="link_4_r">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/link_4_r.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/link_4_r.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="8.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.15" ixy="0.0" ixz="0.0" iyy="0.15" iyz="0.0" izz="0.15"/>
+    </inertial>
+  </link>
+
+  <!-- link_5_b (Wrist 2) -->
+  <link name="link_5_b">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/link_5_b.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/link_5_b.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="4.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.08" ixy="0.0" ixz="0.0" iyy="0.08" iyz="0.0" izz="0.08"/>
+    </inertial>
+  </link>
+
+  <!-- link_6_t (Wrist 3/Flange) -->
+  <link name="link_6_t">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/link_6_t.stl"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/collision/link_6_t.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.04" ixy="0.0" ixz="0.0" iyy="0.04" iyz="0.0" izz="0.04"/>
+    </inertial>
+  </link>
+
+  <!-- tool0 (Tool mounting plate) -->
+  <link name="tool0">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- base (World coordinate reference) -->
+  <link name="base"/>
+
+  <!-- ==================== JOINTS ==================== -->
+
+  <!-- joint_1_s: Base rotation (S-axis) -->
+  <joint name="joint_1_s" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1_s"/>
+    <origin rpy="0 0 0" xyz="0 0 0.505"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="3087" lower="-3.1416" upper="3.1416" velocity="3.4383"/>
+    <dynamics damping="10.0" friction="0.5"/>
+  </joint>
+
+  <!-- joint_2_l: Shoulder (L-axis) -->
+  <joint name="joint_2_l" type="revolute">
+    <parent link="link_1_s"/>
+    <child link="link_2_l"/>
+    <origin rpy="0 0 0" xyz="0.150 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="2744" lower="-1.8326" upper="2.7052" velocity="3.3161"/>
+    <dynamics damping="10.0" friction="0.5"/>
+  </joint>
+
+  <!-- joint_3_u: Elbow (U-axis) -->
+  <joint name="joint_3_u" type="revolute">
+    <parent link="link_2_l"/>
+    <child link="link_3_u"/>
+    <origin rpy="0 0 0" xyz="0 0 0.760"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="875" lower="-1.5009" upper="2.7925" velocity="3.6652"/>
+    <dynamics damping="5.0" friction="0.3"/>
+  </joint>
+
+  <!-- joint_4_r: Wrist 1 (R-axis) -->
+  <joint name="joint_4_r" type="revolute">
+    <parent link="link_3_u"/>
+    <child link="link_4_r"/>
+    <origin rpy="0 0 0" xyz="0 0 0.200"/>
+    <axis xyz="-1 0 0"/>
+    <limit effort="78" lower="-2.6180" upper="2.6180" velocity="7.1558"/>
+    <dynamics damping="1.0" friction="0.1"/>
+  </joint>
+
+  <!-- joint_5_b: Wrist 2 (B-axis) -->
+  <joint name="joint_5_b" type="revolute">
+    <parent link="link_4_r"/>
+    <child link="link_5_b"/>
+    <origin rpy="0 0 0" xyz="1.082 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="60" lower="-2.3562" upper="1.5708" velocity="7.1558"/>
+    <dynamics damping="0.5" friction="0.05"/>
+  </joint>
+
+  <!-- joint_6_t: Wrist 3 (T-axis) -->
+  <joint name="joint_6_t" type="revolute">
+    <parent link="link_5_b"/>
+    <child link="link_6_t"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit effort="30" lower="-3.6652" upper="3.6652" velocity="10.6465"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+
+  <!-- joint_6_t-tool0: Tool mounting flange -->
+  <joint name="joint_6_t-tool0" type="fixed">
+    <origin rpy="0 0 0" xyz="0.100 0 0"/>
+    <parent link="link_6_t"/>
+    <child link="tool0"/>
+  </joint>
+
+  <!-- base_link-base: World reference -->
+  <joint name="base_link-base" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.505"/>
+    <parent link="base_link"/>
+    <child link="base"/>
+  </joint>
+
+  <!-- ==================== END EFFECTOR (Welding Torch) ==================== -->
+
+  <!-- Optional: Add welding torch for WAAM -->
+  <!--
+  <link name="torch">
+    <visual>
+      <geometry>
+        <mesh filename="MA_2010_A0/meshes/visual/torch.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.3" radius="0.02"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tool0-torch" type="fixed">
+    <origin rpy="0 1.57 0" xyz="0.1 0 0"/>
+    <parent link="tool0"/>
+    <child link="torch"/>
+  </joint>
+  -->
+
+</robot>

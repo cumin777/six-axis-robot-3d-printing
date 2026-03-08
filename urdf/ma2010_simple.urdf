@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+<!--
+MA2010 Robot - Simplified URDF for Gazebo Testing
+使用基本几何体代替mesh文件，便于快速测试
+-->
+<robot name="ma2010">
+  <!-- 材质定义 -->
+  <material name="yaskawa_blue">
+    <color rgba="0.129 0.149 0.749 1"/>
+  </material>
+  <material name="gray">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+
+  <!-- ==================== LINKS ==================== -->
+
+  <!-- base_link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder length="0.3" radius="0.25"/>
+      </geometry>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.3" radius="0.25"/>
+      </geometry>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="80.0"/>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <inertia ixx="2.0" ixy="0.0" ixz="0.0" iyy="2.0" iyz="0.0" izz="2.0"/>
+    </inertial>
+  </link>
+
+  <!-- link_1_s (Shoulder) -->
+  <link name="link_1_s">
+    <visual>
+      <geometry>
+        <box size="0.2 0.2 0.4"/>
+      </geometry>
+      <origin xyz="0 0 0.2" rpy="0 0 0"/>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.2 0.2 0.4"/>
+      </geometry>
+      <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="45.0"/>
+      <origin xyz="0 0 0.2" rpy="0 0 0"/>
+      <inertia ixx="0.8" ixy="0.0" ixz="0.0" iyy="0.8" iyz="0.0" izz="0.8"/>
+    </inertial>
+  </link>
+
+  <!-- link_2_l (Upper Arm) -->
+  <link name="link_2_l">
+    <visual>
+      <geometry>
+        <cylinder length="0.8" radius="0.12"/>
+      </geometry>
+      <origin xyz="0 0 0.4" rpy="0 0 0"/>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.8" radius="0.12"/>
+      </geometry>
+      <origin xyz="0 0 0.4" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="55.0"/>
+      <origin xyz="0 0 0.4" rpy="0 0 0"/>
+      <inertia ixx="1.2" ixy="0.0" ixz="0.0" iyy="1.2" iyz="0.0" izz="1.2"/>
+    </inertial>
+  </link>
+
+  <!-- link_3_u (Forearm) -->
+  <link name="link_3_u">
+    <visual>
+      <geometry>
+        <cylinder length="0.7" radius="0.1"/>
+      </geometry>
+      <origin xyz="0 0 0.35" rpy="0 0 0"/>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.7" radius="0.1"/>
+      </geometry>
+      <origin xyz="0 0 0.35" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="35.0"/>
+      <origin xyz="0 0 0.35" rpy="0 0 0"/>
+      <inertia ixx="0.6" ixy="0.0" ixz="0.0" iyy="0.6" iyz="0.0" izz="0.6"/>
+    </inertial>
+  </link>
+
+  <!-- link_4_r (Wrist 1) -->
+  <link name="link_4_r">
+    <visual>
+      <geometry>
+        <cylinder length="0.15" radius="0.08"/>
+      </geometry>
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.15" radius="0.08"/>
+      </geometry>
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="8.0"/>
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+      <inertia ixx="0.15" ixy="0.0" ixz="0.0" iyy="0.15" iyz="0.0" izz="0.15"/>
+    </inertial>
+  </link>
+
+  <!-- link_5_b (Wrist 2) -->
+  <link name="link_5_b">
+    <visual>
+      <geometry>
+        <box size="0.3 0.1 0.1"/>
+      </geometry>
+      <origin xyz="0.15 0 0" rpy="0 0 0"/>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.3 0.1 0.1"/>
+      </geometry>
+      <origin xyz="0.15 0 0" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="4.0"/>
+      <origin xyz="0.15 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.08" ixy="0.0" ixz="0.0" iyy="0.08" iyz="0.0" izz="0.08"/>
+    </inertial>
+  </link>
+
+  <!-- link_6_t (Wrist 3/Flange) -->
+  <link name="link_6_t">
+    <visual>
+      <geometry>
+        <cylinder length="0.08" radius="0.06"/>
+      </geometry>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <material name="yaskawa_blue"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.08" radius="0.06"/>
+      </geometry>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <inertia ixx="0.04" ixy="0.0" ixz="0.0" iyy="0.04" iyz="0.0" izz="0.04"/>
+    </inertial>
+  </link>
+
+  <!-- tool0 (Tool mounting plate) -->
+  <link name="tool0">
+    <visual>
+      <geometry>
+        <cylinder length="0.02" radius="0.05"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- base (World coordinate reference) -->
+  <link name="base"/>
+
+  <!-- ==================== JOINTS ==================== -->
+
+  <!-- joint_1_s: Base rotation (S-axis) -->
+  <joint name="joint_1_s" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1_s"/>
+    <origin rpy="0 0 0" xyz="0 0 0.505"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="3087" lower="-3.1416" upper="3.1416" velocity="3.4383"/>
+    <dynamics damping="10.0" friction="0.5"/>
+  </joint>
+
+  <!-- joint_2_l: Shoulder (L-axis) -->
+  <joint name="joint_2_l" type="revolute">
+    <parent link="link_1_s"/>
+    <child link="link_2_l"/>
+    <origin rpy="0 0 0" xyz="0.150 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="2744" lower="-1.8326" upper="2.7052" velocity="3.3161"/>
+    <dynamics damping="10.0" friction="0.5"/>
+  </joint>
+
+  <!-- joint_3_u: Elbow (U-axis) -->
+  <joint name="joint_3_u" type="revolute">
+    <parent link="link_2_l"/>
+    <child link="link_3_u"/>
+    <origin rpy="0 0 0" xyz="0 0 0.760"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="875" lower="-1.5009" upper="2.7925" velocity="3.6652"/>
+    <dynamics damping="5.0" friction="0.3"/>
+  </joint>
+
+  <!-- joint_4_r: Wrist 1 (R-axis) -->
+  <joint name="joint_4_r" type="revolute">
+    <parent link="link_3_u"/>
+    <child link="link_4_r"/>
+    <origin rpy="0 0 0" xyz="0 0 0.200"/>
+    <axis xyz="-1 0 0"/>
+    <limit effort="78" lower="-2.6180" upper="2.6180" velocity="7.1558"/>
+    <dynamics damping="1.0" friction="0.1"/>
+  </joint>
+
+  <!-- joint_5_b: Wrist 2 (B-axis) -->
+  <joint name="joint_5_b" type="revolute">
+    <parent link="link_4_r"/>
+    <child link="link_5_b"/>
+    <origin rpy="0 0 0" xyz="1.082 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit effort="60" lower="-2.3562" upper="1.5708" velocity="7.1558"/>
+    <dynamics damping="0.5" friction="0.05"/>
+  </joint>
+
+  <!-- joint_6_t: Wrist 3 (T-axis) -->
+  <joint name="joint_6_t" type="revolute">
+    <parent link="link_5_b"/>
+    <child link="link_6_t"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit effort="30" lower="-3.6652" upper="3.6652" velocity="10.6465"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+
+  <!-- joint_6_t-tool0: Tool mounting flange -->
+  <joint name="joint_6_t-tool0" type="fixed">
+    <origin rpy="0 0 0" xyz="0.100 0 0"/>
+    <parent link="link_6_t"/>
+    <child link="tool0"/>
+  </joint>
+
+  <!-- base_link-base: World reference -->
+  <joint name="base_link-base" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.505"/>
+    <parent link="base_link"/>
+    <child link="base"/>
+  </joint>
+
+  <!-- Gazebo specific properties -->
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+      <robotNamespace>/</robotNamespace>
+      <robotParam>robot_description</robotParam>
+      <robotParamType>urdf</robotParamType>
+      <controlPeriod>0.001</controlPeriod>
+      <legacyModeNS>true</legacyModeNS>
+    </plugin>
+  </gazebo>
+
+</robot>
