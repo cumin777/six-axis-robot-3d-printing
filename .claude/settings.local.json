@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config user.name \"cumin777\" && git config user.email \"13809292481@163.com\")",
+      "Bash(git add .)"
+    ]
+  }
+}
