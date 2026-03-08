@@ -188,6 +188,11 @@ def main():
         print(f"错误: 无法加载文件 - {e}")
         return
 
+    # CSV格式: [layer, x, y, z, nx, ny, nz]
+    # 约束检查器期望: [x, y, z, nx, ny, nz]
+    # 跳过第0列(layer)，取后6列
+    data_for_check = data[:, 1:]
+
     # 创建检查器
     checker = ConstraintChecker(robot_type="UR5")
 
@@ -195,7 +200,7 @@ def main():
     checker.print_constraints_summary()
 
     # 修复数据（如果需要）
-    fixed_data = checker.detect_and_fix_data(data, verbose=True)
+    fixed_data = checker.detect_and_fix_data(data_for_check, verbose=True)
 
     # 检查修复后的数据
     result = checker.check_layer_data(fixed_data, verbose=True)
