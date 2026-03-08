@@ -172,7 +172,7 @@ class RobotConstraints:
         self._setup_default_constraints()
 
     def _setup_default_constraints(self):
-        """设置默认约束（UR5为例）"""
+        """设置默认约束（UR5、UR10或MA2010）"""
         if self.robot_type == "UR5":
             # UR5关节限位（弧度）
             self.joint_limits = {
@@ -206,6 +206,35 @@ class RobotConstraints:
                 max_radius=1.3,
                 min_height=-0.3,
                 max_height=2.0
+            )
+        elif self.robot_type == "MA2010":
+            # MA2010关节限位（从waan配置提取，弧度）
+            self.joint_limits = {
+                "joint_1_s": JointLimit("joint_1_s", -3.1416, 3.1416),      # [-180°, 180°]
+                "joint_2_l": JointLimit("joint_2_l", -1.8326, 2.7052),      # [-105°, 155°]
+                "joint_3_u": JointLimit("joint_3_u", -1.5009, 2.7925),      # [-86°, 160°]
+                "joint_4_r": JointLimit("joint_4_r", -2.6180, 2.6180),      # [-150°, 150°]
+                "joint_5_b": JointLimit("joint_5_b", -2.3562, 1.5708),      # [-135°, 90°]
+                "joint_6_t": JointLimit("joint_6_t", -3.6652, 3.6652),      # [-210°, 210°]
+            }
+
+            # 工作空间（MA2010 reach ~2.0m）
+            self.workspace = WorkspaceBoundary(
+                min_radius=0.5,    # 最小半径 500mm
+                max_radius=2.0,    # 最大半径 2000mm
+                min_height=-0.5,   # 最低点 -500mm
+                max_height=2.5     # 最高点 2500mm
+            )
+
+            # MA2010速度约束（工业机器人，比UR5快）
+            self.velocity = VelocityConstraint(
+                max_linear_velocity=1.0,      # 1.0 m/s
+                max_angular_velocity=2.0      # 2.0 rad/s
+            )
+
+            # MA2010姿态约束（腕部灵活性高）
+            self.orientation = OrientationConstraint(
+                max_tilt_angle=np.deg2rad(60)  # 60度
             )
 
     def check_joint_angles(self, joint_angles: Dict[str, float]) -> Tuple[bool, Dict[str, str]]:

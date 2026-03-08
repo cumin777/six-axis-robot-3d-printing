@@ -30,6 +30,8 @@ include_directories(
 catkin_install_python(PROGRAMS
   src/constraint_checker.py
   src/initialize_ur5.py
+  src/initialize_ma2010.py
+  src/ma2010_kinematics.py
   src/csv_waypoint_publisher.py
   src/waypoint_follower_improved.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
