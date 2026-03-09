@@ -169,6 +169,9 @@ MA2010 Robot - 完整Mesh版本
     </inertial>
   </link>
 
+  <!-- world (Gazebo world frame) -->
+  <link name="world"/>
+
   <!-- base (World coordinate reference) -->
   <link name="base"/>
 
@@ -183,11 +186,7 @@ MA2010 Robot - 完整Mesh版本
     <limit effort="3087" lower="-3.1416" upper="3.1416" velocity="3.4383"/>
     <dynamics damping="10.0" friction="0.5"/>
   </joint>
-  <!-- Gazebo控制插件 -->
-  <gazebo reference="joint_1_s">
-    <stopCfriction>0.1</stopCfriction>
-    <provideFeedback>true</provideFeedback>
-  </gazebo>
+  <!-- joint_1_s: Base rotation (S-axis) -->
 
   <!-- joint_2_l: Shoulder (L-axis) -->
   <joint name="joint_2_l" type="revolute">
@@ -198,11 +197,6 @@ MA2010 Robot - 完整Mesh版本
     <limit effort="2744" lower="-1.8326" upper="2.7052" velocity="3.3161"/>
     <dynamics damping="10.0" friction="0.5"/>
   </joint>
-  <gazebo reference="joint_2_l">
-    <stopCfriction>0.1</stopCfriction>
-    <provideFeedback>true</provideFeedback>
-  </gazebo>
-
   <!-- joint_3_u: Elbow (U-axis) -->
   <joint name="joint_3_u" type="revolute">
     <parent link="link_2_l"/>
@@ -212,11 +206,6 @@ MA2010 Robot - 完整Mesh版本
     <limit effort="875" lower="-1.5009" upper="2.7925" velocity="3.6652"/>
     <dynamics damping="5.0" friction="0.3"/>
   </joint>
-  <gazebo reference="joint_3_u">
-    <stopCfriction>0.1</stopCfriction>
-    <provideFeedback>true</provideFeedback>
-  </gazebo>
-
   <!-- joint_4_r: Wrist 1 (R-axis) -->
   <joint name="joint_4_r" type="revolute">
     <parent link="link_3_u"/>
@@ -226,11 +215,6 @@ MA2010 Robot - 完整Mesh版本
     <limit effort="78" lower="-2.6180" upper="2.6180" velocity="7.1558"/>
     <dynamics damping="1.0" friction="0.1"/>
   </joint>
-  <gazebo reference="joint_4_r">
-    <stopCfriction>0.1</stopCfriction>
-    <provideFeedback>true</provideFeedback>
-  </gazebo>
-
   <!-- joint_5_b: Wrist 2 (B-axis) -->
   <joint name="joint_5_b" type="revolute">
     <parent link="link_4_r"/>
@@ -240,11 +224,6 @@ MA2010 Robot - 完整Mesh版本
     <limit effort="60" lower="-2.3562" upper="1.5708" velocity="7.1558"/>
     <dynamics damping="0.5" friction="0.05"/>
   </joint>
-  <gazebo reference="joint_5_b">
-    <stopCfriction>0.1</stopCfriction>
-    <provideFeedback>true</provideFeedback>
-  </gazebo>
-
   <!-- joint_6_t: Wrist 3 (T-axis) -->
   <joint name="joint_6_t" type="revolute">
     <parent link="link_5_b"/>
@@ -254,16 +233,18 @@ MA2010 Robot - 完整Mesh版本
     <limit effort="30" lower="-3.6652" upper="3.6652" velocity="10.6465"/>
     <dynamics damping="0.2" friction="0.02"/>
   </joint>
-  <gazebo reference="joint_6_t">
-    <stopCfriction>0.1</stopCfriction>
-    <provideFeedback>true</provideFeedback>
-  </gazebo>
-
   <!-- joint_6_t-tool0: Tool mounting flange -->
   <joint name="joint_6_t-tool0" type="fixed">
     <origin rpy="0 0 0" xyz="0.100 0 0"/>
     <parent link="link_6_t"/>
     <child link="tool0"/>
+  </joint>
+
+  <!-- world_base_link: Fix base_link to Gazebo world -->
+  <joint name="world_base_link" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+    <parent link="world"/>
+    <child link="base_link"/>
   </joint>
 
   <!-- base_link-base: World reference -->
@@ -347,7 +328,7 @@ MA2010 Robot - 完整Mesh版本
     </actuator>
   </transmission>
 
-  <!-- Gazebo控制插件 - 与ma2010_simple.urdf相同配置 -->
+  <!-- Gazebo控制插件 - 完整配置 -->
   <gazebo>
     <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
       <robotNamespace>/</robotNamespace>
