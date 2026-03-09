@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+MA2010路径可视化Launch文件
+在RViz中显示打印轨迹、末端执行器位姿和法向量
+-->
+
+<launch>
+  <arg name="path_file" default="/tmp/ma2010_path.csv"/>
+  <arg name="animate" default="false"/>
+  <arg name="rate" default="0.05"/>
+  <arg name="rviz" default="true"/>
+
+  <!-- 启动路径可视化发布器 -->
+  <node name="path_visualizer" pkg="multi_axis_printing" type="path_visualizer.py" output="screen">
+    <param name="path_file" value="$(arg path_file)"/>
+    <param name="animate" value="$(arg animate)"/>
+    <param name="rate" value="$(arg rate)"/>
+  </node>
+
+  <!-- 启动RViz -->
+  <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find multi_axis_printing)/rviz/ma2010_printing.rviz"
+        required="false"/>
+</launch>

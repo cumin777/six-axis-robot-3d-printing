@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!--
+MA2010 Gazebo Launch - 完整Mesh + ros_control
+使用完整的ros_control架构
+-->
+
+<launch>
+  <arg name="paused" default="false"/>
+  <arg name="gui" default="true"/>
+
+  <!-- 启动Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="worlds/empty.world"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <!-- 加载完整mesh URDF -->
+  <param name="robot_description" textfile="$(find multi_axis_printing)/urdf/ma2010_fullmesh.urdf"/>
+
+  <!-- Robot State Publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+    <param name="publish_frequency" value="50.0"/>
+  </node>
+
+  <!-- Spawn机器人 -->
+  <node name="spawn_ma2010" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model ma2010 -param robot_description"
+        output="screen"/>
+
+  <!-- 静态TF -->
+  <node pkg="tf" type="static_transform_publisher" name="world_tf"
+        args="0 0 0 0 0 0 world base_link 100"/>
+
+  <!-- 加载控制器配置 -->
+  <rosparam file="$(find multi_axis_printing)/config/ma2010_controllers.yaml"
+           command="load"/>
+
+  <!-- 启动控制器管理器和所有控制器 -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" output="screen"
+        args="joint_state_controller
+              joint_1_s_position_controller
+              joint_2_l_position_controller
+              joint_3_u_position_controller
+              joint_4_r_position_controller
+              joint_5_b_position_controller
+              joint_6_t_position_controller"/>
+
+</launch>

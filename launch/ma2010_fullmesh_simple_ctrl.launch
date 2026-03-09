@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+MA2010 Gazebo Launch - 完整Mesh + 简单控制
+使用完整mesh URDF，但通过/joint_states直接控制（不使用ros_control）
+-->
+
+<launch>
+  <arg name="paused" default="false"/>
+  <arg name="gui" default="true"/>
+
+  <!-- 启动Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="worlds/empty.world"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <!-- 加载完整mesh URDF -->
+  <param name="robot_description" textfile="$(find multi_axis_printing)/urdf/ma2010_fullmesh.urdf"/>
+
+  <!-- Robot State Publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher">
+    <param name="publish_frequency" value="50.0"/>
+  </node>
+
+  <!-- Joint State Publisher -->
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+    <param name="use_gui" value="false"/>
+    <param name="rate" value="50.0"/>
+  </node>
+
+  <!-- Spawn机器人 -->
+  <node name="spawn_ma2010" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -model ma2010 -param robot_description"
+        output="screen"/>
+
+  <!-- 静态TF -->
+  <node pkg="tf" type="static_transform_publisher" name="world_tf"
+        args="0 0 0 0 0 0 world base_link 100"/>
+
+</launch>
